@@ -8,6 +8,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 BASE = 'https://n2cellact.or.jp/'
 ORG = '一般社団法人 CELLACT'
 TEL = '03-3289-0202'
+CLINIC_URL = 'https://n2clinic-ginza.com/'   # クリニック公式サイト。名称・ドメイン変更（2027年6月以降に決定）時はここだけ直す
+CLINIC_LABEL = 'n2clinic-ginza.com'
 
 NAV = [('index.html', 'TOP'), ('business.html', 'BUSINESS'), ('company.html', 'COMPANY'),
        ('recruit.html', 'RECRUIT')]
@@ -152,7 +154,7 @@ def footer():
 <address>〒104-0061 東京都中央区銀座6-6-5<br>HULIC &amp; New GINZA NAMIKI6 11F<br>TEL <a href="tel:0332890202">{TEL}</a> / FAX 03-3289-0022</address>
 </div>
 <div><h4>MENU</h4><ul>{nav}</ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="{CLINIC_URL}" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
 </div>
 <div class="copy"><span>&copy; 2026 {ORG}. All rights reserved.</span></div>
 </div>
@@ -262,7 +264,7 @@ def build_services():
 <section class="section"><div class="container-narrow"><div class="patient-box reveal">
 <p class="eyebrow">FOR PATIENTS</p><h2 class="section-title" style="font-size:1.4rem">治療を検討されている方へ</h2>
 <p>治療の内容やご予約については、クリニックの公式サイトをご覧ください。</p>
-<a class="btn btn-teal" href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">クリニック公式サイトへ ''' + ICON_ARROW + '''</a></div></div></section>''' + cta('事業に関するお問い合わせ') + '</main>' + footer()
+<a class="btn btn-teal" href="''' + CLINIC_URL + '''" target="_blank" rel="noopener noreferrer">クリニック公式サイトへ ''' + ICON_ARROW + '''</a></div></div></section>''' + cta('事業に関するお問い合わせ') + '</main>' + footer()
     write('business.html', s)
 
 
@@ -270,7 +272,7 @@ def build_services():
 def build_company():
     rows = [('法人名', ORG), ('住所', '〒104-0061 東京都中央区銀座6-6-5<br>HULIC &amp; New GINZA NAMIKI6 11F'),
             ('TEL', f'<a href="tel:0332890202">{TEL}</a>'), ('FAX', '03-3289-0022'), ('事業内容', '再生医療クリニックの運営'),
-            ('クリニックHP', '<a href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">https://cellact.jp/</a>'),
+            ('クリニックHP', f'<a href="{CLINIC_URL}" target="_blank" rel="noopener noreferrer">{CLINIC_URL}</a>'),
             ('代表理事', '藤原彰子')]
     info = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
     about = [
@@ -537,7 +539,7 @@ def build_misc():
 <h2>1. 個人情報の定義</h2><p>個人情報とは、個人情報保護法に定める、生存する個人に関する情報で、氏名、電話番号、メールアドレスなどにより特定の個人を識別できるものをいいます。</p>
 <h2>2. 取得する情報</h2><p>当法人は、本サイトのお問い合わせフォームを通じて、次の情報を取得します。</p>
 <ul><li>お名前</li><li>電話番号</li><li>メールアドレス</li><li>お問い合わせの内容</li></ul>
-<p>あわせて、フォームの不正利用を防ぐために必要な範囲で、送信時刻やアクセスに関する技術情報を一時的に取り扱うことがあります。なお、お問い合わせの際、病状や既往歴などの要配慮個人情報のご記入は、お控えください。診療に関するご相談は、クリニックの窓口（<a href="https://cellact.jp/" target="_blank" rel="noopener">cellact.jp</a>）へお願いいたします。</p>
+<p>あわせて、フォームの不正利用を防ぐために必要な範囲で、送信時刻やアクセスに関する技術情報を一時的に取り扱うことがあります。なお、お問い合わせの際、病状や既往歴などの要配慮個人情報のご記入は、お控えください。診療に関するご相談は、クリニックの窓口（<a href="{CLINIC_URL}" target="_blank" rel="noopener">{CLINIC_LABEL}</a>）へお願いいたします。</p>
 <h2>3. 利用目的</h2><p>取得した個人情報は、次の目的の範囲内で利用します。</p>
 <ul><li>お問い合わせへの回答、およびご連絡のため</li><li>採用に関するご案内、および連絡のため</li><li>当法人の事業に関する連絡や、ご案内のため</li><li>サービス向上のための、問い合わせ内容の分析のため（個人を特定できない形で行います）</li></ul>
 <h2>4. 利用目的の変更</h2><p>利用目的は、変更前の目的と関連性を有すると合理的に認められる範囲でのみ変更します。変更する場合は、本ページへの掲載などにより、お知らせします。</p>
