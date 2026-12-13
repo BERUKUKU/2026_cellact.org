@@ -389,7 +389,6 @@ $purpose = (string)($old['purpose'] ?? ($_GET['purpose'] ?? ''));
 <div class="two" role="group" aria-labelledby="nm"><input type="text" name="lastName" placeholder="姓" autocomplete="family-name" required value="<?= $v('lastName') ?>" aria-label="姓"><input type="text" name="firstName" placeholder="名" autocomplete="given-name" required value="<?= $v('firstName') ?>" aria-label="名"></div></div>
 <div class="field"><label for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" required value="<?= $v('phone') ?>"><p class="hint">半角で入力してください。</p></div>
 <div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email" required value="<?= $v('email') ?>"></div>
-<div class="field"><label for="email_confirm">メールアドレス（確認用）<span class="req">必須</span></label><input type="email" id="email_confirm" name="email_confirm" placeholder="確認のため再入力してください" autocomplete="off" required value="<?= $v('email') ?>"></div>
 <div class="field"><label for="message">お問い合わせ内容<span class="req">必須</span></label><textarea id="message" name="message" maxlength="3000" required placeholder="お問い合わせ内容をご入力ください"><?= $v('message') ?></textarea><p class="hint">3,000文字まで。</p></div>
 <div class="field"><label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します。</span></label></div>
 <div class="notice">お急ぎの場合はお電話（<a href="tel:0332890202">03-3289-0202</a>）でもご相談いただけます。お送りいただいた個人情報は、お問い合わせへの対応以外には使用しません。</div>
@@ -407,7 +406,6 @@ $data = [
     'purpose' => $in('purpose'), 'lastName' => $in('lastName'), 'firstName' => $in('firstName'),
     'phone' => $in('phone'), 'email' => $in('email'), 'message' => str_replace(["\\r\\n", "\\r"], "\\n", $in('message')),
 ];
-$emailConfirm = $in('email_confirm');
 $errors = [];
 
 // CSRF・ボット対策（ハニーポット、極端に短時間の送信）
@@ -420,7 +418,6 @@ if ($data['lastName'] === '' || $data['firstName'] === '') { $errors[] = 'お名
 if (mb_strlen($data['lastName']) > 50 || mb_strlen($data['firstName']) > 50) { $errors[] = 'お名前が長すぎます。'; }
 if (!preg_match('/^[0-9０-９+\\-ー() ]{8,20}$/u', $data['phone'])) { $errors[] = '電話番号を正しく入力してください。'; }
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) { $errors[] = '有効なメールアドレスを入力してください。'; }
-elseif ($data['email'] !== $emailConfirm) { $errors[] = 'メールアドレスと確認用メールアドレスが一致しません。'; }
 if ($data['message'] === '') { $errors[] = 'お問い合わせ内容を入力してください。'; }
 if (mb_strlen($data['message']) > 3000) { $errors[] = 'お問い合わせ内容は3,000文字以内で入力してください。'; }
 if ($in('agree') !== '1') { $errors[] = 'プライバシーポリシーへの同意が必要です。'; }
