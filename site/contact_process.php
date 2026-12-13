@@ -34,8 +34,8 @@ $body = "CELLACT へお問い合わせがありました。\n\n$line\n"
       . "■ メールアドレス\n$email\n\n■ お問い合わせ内容\n{$d['message']}\n$line\n\n送信日時: $when\n";
 $headers = "From: $FROM\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-$reply = "$name 様\n\nこの度はお問い合わせいただき、誠にありがとうございます。\n以下の内容で受け付けいたしました。担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\n\n$line\n"
-       . "ご用件: $purposeLabel\nお名前: $name\n電話番号: {$d['phone']}\nメールアドレス: $email\n\nお問い合わせ内容:\n{$d['message']}\n$line\n\n"
+// 自動返信には入力内容（名前・本文など）を載せない：他人のアドレスを入れて迷惑メールを送らせる悪用を防ぐため
+$reply = "この度は一般社団法人 CELLACT にお問い合わせいただき、誠にありがとうございます。\n\nお問い合わせを受け付けいたしました（ご用件: $purposeLabel）。\n担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\n\nお心当たりのない場合は、このメールを破棄してください。\n\n$line\n"
        . "※このメールは自動送信です。ご返信いただいてもお答えできません。\n\n一般社団法人 CELLACT\n〒104-0061 東京都中央区銀座6-6-5 HULIC & New GINZA NAMIKI6 11F\nTEL: $TEL\nEmail: $TO\n";
 $replyHeaders = "From: 一般社団法人 CELLACT <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
@@ -74,7 +74,7 @@ if (!$sent) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1797127541">
+<link rel="stylesheet" href="styles.css?v=1797128593">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -103,7 +103,7 @@ if (!$sent) {
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1797127541" defer></script>
+<script src="script.js?v=1797128593" defer></script>
 </body>
 </html>
 <?php
