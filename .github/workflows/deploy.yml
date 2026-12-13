@@ -1,0 +1,48 @@
+# main に push（PR のマージを含む）されたら、site/ をエックスサーバーへ同期する
+# 必要な GitHub Secrets:
+#   XSERVER_SSH_KEY  … エックスサーバーで作った SSH 秘密鍵（中身をそのまま貼る）
+# 同期先: sv17390.xserver.jp（ポート 10022）の /home/cellact0701/n2cellact.or.jp/public_html/
+
+name: Deploy to Xserver
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch: {}   # Actions 画面から手動でも実行できる
+
+concurrency:
+  group: deploy-xserver
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: sv17390.xserver.jp
+      PORT: '10022'
+      USER: cellact0701
+      DEST: /home/cellact0701/n2cellact.or.jp/public_html/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SSH の準備
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.XSERVER_SSH_KEY }}" > ~/.ssh/id_xserver
+          chmod 600 ~/.ssh/id_xserver
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: site/ を同期
+        run: |
+          rsync -rlptvz --delete \
+            --exclude '.gitignore' \
+            --exclude '.DS_Store' \
+            --exclude '.well-known/' \
+            --exclude '.user.ini' \
+            -e "ssh -i ~/.ssh/id_xserver -p $PORT" \
+            site/ "$USER@$HOST:$DEST"
+
+      - name: 後片付け
+        if: always()
+        run: rm -f ~/.ssh/id_xserver
