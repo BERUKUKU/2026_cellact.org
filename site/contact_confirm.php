@@ -18,7 +18,6 @@ $data = [
     'purpose' => $in('purpose'), 'lastName' => $in('lastName'), 'firstName' => $in('firstName'),
     'phone' => $in('phone'), 'email' => $in('email'), 'message' => str_replace(["\r\n", "\r"], "\n", $in('message')),
 ];
-$emailConfirm = $in('email_confirm');
 $errors = [];
 
 // CSRF・ボット対策（ハニーポット、極端に短時間の送信）
@@ -31,7 +30,6 @@ if ($data['lastName'] === '' || $data['firstName'] === '') { $errors[] = 'お名
 if (mb_strlen($data['lastName']) > 50 || mb_strlen($data['firstName']) > 50) { $errors[] = 'お名前が長すぎます。'; }
 if (!preg_match('/^[0-9０-９+\-ー() ]{8,20}$/u', $data['phone'])) { $errors[] = '電話番号を正しく入力してください。'; }
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) { $errors[] = '有効なメールアドレスを入力してください。'; }
-elseif ($data['email'] !== $emailConfirm) { $errors[] = 'メールアドレスと確認用メールアドレスが一致しません。'; }
 if ($data['message'] === '') { $errors[] = 'お問い合わせ内容を入力してください。'; }
 if (mb_strlen($data['message']) > 3000) { $errors[] = 'お問い合わせ内容は3,000文字以内で入力してください。'; }
 if ($in('agree') !== '1') { $errors[] = 'プライバシーポリシーへの同意が必要です。'; }
@@ -68,7 +66,7 @@ $_SESSION['confirmed'] = true;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1797129056">
+<link rel="stylesheet" href="styles.css?v=1797137962">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -111,6 +109,6 @@ $_SESSION['confirmed'] = true;
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1797129056" defer></script>
+<script src="script.js?v=1797137962" defer></script>
 </body>
 </html>
