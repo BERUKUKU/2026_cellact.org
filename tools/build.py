@@ -224,6 +224,7 @@ def build_index():
 </section>
 
 <section class="section philosophy" id="philosophy"><div class="container-narrow">
+<p class="org-notice"><span class="tag">お知らせ</span>一般社団法人N2CELLACTは、一般社団法人CELLACTへ法人名を変更いたしました。</p>
 {section_head('PHILOSOPHY', '私たちの使命', True)}
 <p class="statement reveal">患者様一人ひとりの<strong>健康と希望</strong>に向き合い、<br>未来に希望をつなぐこと。<br>それが、私たちの使命です。</p>
 <p class="body reveal">私たちは、再生医療の可能性を追求しています。最先端の医療技術に、人としての温かさを重ね、個々の状態や想いを尊重した医療の提供を目指します。生活の質の向上に貢献し、未来に希望をつなぐ。その一点に、私たちは誠実に取り組みます。</p>
