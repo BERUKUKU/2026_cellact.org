@@ -32,22 +32,23 @@ $line = str_repeat('-', 34);
 $body = "CELLACT へお問い合わせがありました。\n\n$line\n"
       . "■ ご用件\n$purposeLabel\n\n■ お名前\n$name 様\n\n■ 電話番号\n{$d['phone']}\n\n"
       . "■ メールアドレス\n$email\n\n■ お問い合わせ内容\n{$d['message']}\n$line\n\n送信日時: $when\n";
-$headers = "From: $FROM\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
 // 自動返信には入力内容（名前・本文など）を載せない：他人のアドレスを入れて迷惑メールを送らせる悪用を防ぐため
 $reply = "この度は一般社団法人 CELLACT にお問い合わせいただき、誠にありがとうございます。\n\nお問い合わせを受け付けいたしました（ご用件: $purposeLabel）。\n担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\n\nお心当たりのない場合は、このメールを破棄してください。\n\n$line\n"
        . "※このメールは自動送信です。ご返信いただいてもお答えできません。\n\n一般社団法人 CELLACT\n〒104-0061 東京都中央区銀座6-6-5 HULIC & New GINZA NAMIKI6 11F\nTEL: $TEL\nEmail: $TO\n";
-$replyHeaders = "From: 一般社団法人 CELLACT <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-
-$sent = false;
-if (function_exists('mb_send_mail')) {
-    mb_language('Japanese');
-    mb_internal_encoding('UTF-8');
-    $sent = mb_send_mail($TO, "【CELLACT】お問い合わせ: $purposeLabel", $body, $headers);
-    if ($sent) { mb_send_mail($email, '【CELLACT】お問い合わせを受け付けました', $reply, $replyHeaders); }
-} else {
-    $sent = mail($TO, '=?UTF-8?B?' . base64_encode("【CELLACT】お問い合わせ: $purposeLabel") . '?=', $body, $headers);
+// 文字化け対策：mb_send_mail の自動変換（mb_language 依存）を使わず、UTF-8 + base64 で明示的に送る
+function send_utf8(string $to, string $subject, string $body, string $fromAddr, string $fromName = '', string $replyTo = ''): bool {
+    $enc = fn(string $v) => '=?UTF-8?B?' . base64_encode($v) . '?=';
+    $from = $fromName !== '' ? $enc($fromName) . " <$fromAddr>" : $fromAddr;
+    $h  = "From: $from\r\n";
+    if ($replyTo !== '') { $h .= "Reply-To: $replyTo\r\n"; }
+    $h .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";  // 末尾に改行を付けない（ヘッダーと本文の境目が崩れるため）
+    $body = str_replace(["\r\n", "\r"], "\n", $body);
+    return mail($to, $enc($subject), chunk_split(base64_encode($body)), $h, '-f' . $fromAddr);
 }
+
+$sent = send_utf8($TO, "【CELLACT】お問い合わせ: $purposeLabel", $body, $FROM, 'CELLACT お問い合わせフォーム', $email);
+if ($sent) { send_utf8($email, '【CELLACT】お問い合わせを受け付けました', $reply, $FROM, '一般社団法人 CELLACT'); }
 
 if (!$sent) {
     error_log('contact form: mail send failed');
@@ -74,7 +75,7 @@ if (!$sent) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1797137962">
+<link rel="stylesheet" href="styles.css?v=1797139195">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -103,7 +104,7 @@ if (!$sent) {
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1797137962" defer></script>
+<script src="script.js?v=1797139195" defer></script>
 </body>
 </html>
 <?php
