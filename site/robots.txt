@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /contact_confirm.php
 Disallow: /contact_process.php
-Sitemap: https://cellact.org/sitemap.xml
+Sitemap: https://n2cellact.or.jp/sitemap.xml

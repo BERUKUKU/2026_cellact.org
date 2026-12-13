@@ -5,7 +5,7 @@ import os, html, time
 ASSET_V = str(int(time.time()))   # cache-busting for styles.css / script.js, new on every build
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-BASE = 'https://cellact.org/'
+BASE = 'https://n2cellact.or.jp/'
 ORG = '一般社団法人 CELLACT'
 TEL = '03-3289-0202'
 
@@ -202,7 +202,7 @@ def build_index():
         cards += f'''<article class="service-card reveal"><a href="business.html#{s["id"]}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1">
 <div class="thumb"><img src="images/{s["img"]}" alt="" loading="lazy" width="1500" height="857"{" data-pan"}></div>
 <div class="body"><span class="en">{s["en"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><span class="more" style="color:var(--teal-deep)">詳しく見る</span></div></a></article>'''
-    ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"一般社団法人 CELLACT","url":"https://n2cellact.or.jp/","logo":"https://n2cellact.or.jp/images/cellact_logo.png?v=151","telephone":"+81-3-3289-0202","email":"info@cellact.org","address":{"@type":"PostalAddress","postalCode":"104-0061","addressRegion":"東京都","addressLocality":"中央区","streetAddress":"銀座6-6-5 HULIC & New GINZA NAMIKI6 11F","addressCountry":"JP"}}</script>'''
+    ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"一般社団法人 CELLACT","url":"https://n2cellact.or.jp/","logo":"https://n2cellact.or.jp/images/cellact_logo.png?v=151","telephone":"+81-3-3289-0202","email":"info@n2cellact.or.jp","address":{"@type":"PostalAddress","postalCode":"104-0061","addressRegion":"東京都","addressLocality":"中央区","streetAddress":"銀座6-6-5 HULIC & New GINZA NAMIKI6 11F","addressCountry":"JP"}}</script>'''
     s = head(f'{ORG} | 再生医療クリニック',
              '再生する力で、健康と希望の未来を創る。幹細胞療法・免疫細胞療法・幹細胞培養上清療法など、再生医療を提供する一般社団法人 CELLACT の公式サイトです。',
              'index.html', extra_head=ld)
@@ -460,8 +460,8 @@ $_SESSION['confirmed'] = true;
 
     # --- contact_process.php
     p = PHP_COMMON + '''
-$TO = 'info@cellact.org';
-$FROM = 'noreply@cellact.org';
+$TO = 'info@n2cellact.or.jp';
+$FROM = 'noreply@n2cellact.or.jp';
 $TEL = '03-3289-0202';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['confirmed']) || empty($_SESSION['form_data'])
@@ -557,7 +557,7 @@ def build_misc():
 <h2>11. 開示・訂正・利用停止などのご請求</h2><p>ご本人から、保有個人データの開示、訂正、追加、削除、利用停止などのご請求があった場合は、ご本人であることを確認したうえで、法令に従い、遅滞なく対応します。下記の窓口までご連絡ください。</p>
 <h2>12. プライバシーポリシーの変更</h2><p>当法人は、法令の改正や、取り扱いの見直しにあわせて、本ポリシーを変更することがあります。変更後の内容は、本ページに掲載した時点から効力を生じます。</p>
 <h2>13. お問い合わせ窓口</h2>
-<p>{ORG}<br>〒104-0061 東京都中央区銀座6-6-5 HULIC &amp; New GINZA NAMIKI6 11F<br>TEL {TEL} / FAX 03-3289-0022<br>メール info@cellact.org（<a href="contact.php">お問い合わせフォーム</a>）</p>
+<p>{ORG}<br>〒104-0061 東京都中央区銀座6-6-5 HULIC &amp; New GINZA NAMIKI6 11F<br>TEL {TEL} / FAX 03-3289-0022<br>メール info@n2cellact.or.jp（<a href="contact.php">お問い合わせフォーム</a>）</p>
 <p class="sub-note">制定日：2027年1月1日</p>
 </div></section></main>''' + footer()
     write('privacy.html', s)

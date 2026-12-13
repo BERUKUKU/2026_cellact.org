@@ -11,8 +11,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 function h(string $v): string { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 $PURPOSES = ['treatment' => '治療に関するお問い合わせ', 'recruit' => '採用に関するお問い合わせ', 'other' => 'その他'];
 
-$TO = 'info@cellact.org';
-$FROM = 'noreply@cellact.org';
+$TO = 'info@n2cellact.or.jp';
+$FROM = 'noreply@n2cellact.or.jp';
 $TEL = '03-3289-0202';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['confirmed']) || empty($_SESSION['form_data'])
@@ -66,7 +66,7 @@ if (!$sent) {
 <meta property="og:site_name" content="一般社団法人 CELLACT">
 <meta property="og:title" content="送信に失敗しました | 一般社団法人 CELLACT">
 <meta property="og:description" content="送信に失敗しました。">
-<meta property="og:image" content="https://cellact.org/images/hero_top.webp">
+<meta property="og:image" content="https://n2cellact.or.jp/images/hero_top.webp">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6b86">
@@ -74,7 +74,7 @@ if (!$sent) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1792831023">
+<link rel="stylesheet" href="styles.css?v=1797127541">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -103,7 +103,7 @@ if (!$sent) {
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1792831023" defer></script>
+<script src="script.js?v=1797127541" defer></script>
 </body>
 </html>
 <?php

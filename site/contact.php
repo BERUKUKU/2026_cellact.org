@@ -27,12 +27,12 @@ $purpose = (string)($old['purpose'] ?? ($_GET['purpose'] ?? ''));
 <title>CONTACT | 一般社団法人 CELLACT</title>
 <meta name="description" content="一般社団法人 CELLACT へのお問い合わせフォーム。治療・採用などのご質問を24時間受け付けています。">
 
-<link rel="canonical" href="https://cellact.org/contact.php">
+<link rel="canonical" href="https://n2cellact.or.jp/contact.php">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="一般社団法人 CELLACT">
 <meta property="og:title" content="CONTACT | 一般社団法人 CELLACT">
 <meta property="og:description" content="一般社団法人 CELLACT へのお問い合わせフォーム。治療・採用などのご質問を24時間受け付けています。">
-<meta property="og:image" content="https://cellact.org/images/hero_contact.webp">
+<meta property="og:image" content="https://n2cellact.or.jp/images/hero_contact.webp">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6b86">
@@ -40,7 +40,7 @@ $purpose = (string)($old['purpose'] ?? ($_GET['purpose'] ?? ''));
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1792831023">
+<link rel="stylesheet" href="styles.css?v=1797127541">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -89,6 +89,6 @@ $purpose = (string)($old['purpose'] ?? ($_GET['purpose'] ?? ''));
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1792831023" defer></script>
+<script src="script.js?v=1797127541" defer></script>
 </body>
 </html>
