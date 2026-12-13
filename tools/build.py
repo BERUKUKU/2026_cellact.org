@@ -5,12 +5,14 @@ import os, html, time
 ASSET_V = str(int(time.time()))   # cache-busting for styles.css / script.js, new on every build
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-BASE = 'https://cellact.org/'
+BASE = 'https://n2cellact.or.jp/'
 ORG = '一般社団法人 CELLACT'
 TEL = '03-3289-0202'
+CLINIC_URL = 'https://n2clinic-ginza.com/'   # クリニック公式サイト。名称・ドメイン変更（2027年6月以降に決定）時はここだけ直す
+CLINIC_LABEL = 'n2clinic-ginza.com'
 
 NAV = [('index.html', 'TOP'), ('business.html', 'BUSINESS'), ('company.html', 'COMPANY'),
-       ('recruit.html', 'RECRUIT'), ('news-archive.html', 'NEWS')]
+       ('recruit.html', 'RECRUIT')]
 
 NEWS = [  # newest first
     dict(slug='news-20270110-recruit', date='2027.01.10', tag='採用情報', warm=True, img='photo_glass1.webp',
@@ -152,7 +154,7 @@ def footer():
 <address>〒104-0061 東京都中央区銀座6-6-5<br>HULIC &amp; New GINZA NAMIKI6 11F<br>TEL <a href="tel:0332890202">{TEL}</a> / FAX 03-3289-0022</address>
 </div>
 <div><h4>MENU</h4><ul>{nav}</ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="{CLINIC_URL}" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
 </div>
 <div class="copy"><span>&copy; 2026 {ORG}. All rights reserved.</span></div>
 </div>
@@ -202,7 +204,7 @@ def build_index():
         cards += f'''<article class="service-card reveal"><a href="business.html#{s["id"]}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1">
 <div class="thumb"><img src="images/{s["img"]}" alt="" loading="lazy" width="1500" height="857"{" data-pan"}></div>
 <div class="body"><span class="en">{s["en"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><span class="more" style="color:var(--teal-deep)">詳しく見る</span></div></a></article>'''
-    ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"一般社団法人 CELLACT","url":"https://n2cellact.or.jp/","logo":"https://n2cellact.or.jp/images/cellact_logo.png?v=151","telephone":"+81-3-3289-0202","email":"info@cellact.org","address":{"@type":"PostalAddress","postalCode":"104-0061","addressRegion":"東京都","addressLocality":"中央区","streetAddress":"銀座6-6-5 HULIC & New GINZA NAMIKI6 11F","addressCountry":"JP"}}</script>'''
+    ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"一般社団法人 CELLACT","url":"https://n2cellact.or.jp/","logo":"https://n2cellact.or.jp/images/cellact_logo.png?v=151","telephone":"+81-3-3289-0202","email":"info@n2cellact.or.jp","address":{"@type":"PostalAddress","postalCode":"104-0061","addressRegion":"東京都","addressLocality":"中央区","streetAddress":"銀座6-6-5 HULIC & New GINZA NAMIKI6 11F","addressCountry":"JP"}}</script>'''
     s = head(f'{ORG} | 再生医療クリニック',
              '再生する力で、健康と希望の未来を創る。幹細胞療法・免疫細胞療法・幹細胞培養上清療法など、再生医療を提供する一般社団法人 CELLACT の公式サイトです。',
              'index.html', extra_head=ld)
@@ -222,6 +224,7 @@ def build_index():
 </section>
 
 <section class="section philosophy" id="philosophy"><div class="container-narrow">
+<p class="org-notice"><span class="tag">お知らせ</span>一般社団法人N2CELLACTは、一般社団法人CELLACTへ法人名を変更いたしました。</p>
 {section_head('PHILOSOPHY', '私たちの使命', True)}
 <p class="statement reveal">患者様一人ひとりの<strong>健康と希望</strong>に向き合い、<br>未来に希望をつなぐこと。<br>それが、私たちの使命です。</p>
 <p class="body reveal">私たちは、再生医療の可能性を追求しています。最先端の医療技術に、人としての温かさを重ね、個々の状態や想いを尊重した医療の提供を目指します。生活の質の向上に貢献し、未来に希望をつなぐ。その一点に、私たちは誠実に取り組みます。</p>
@@ -232,12 +235,6 @@ def build_index():
 {section_head('BUSINESS', '事業内容', True, '細胞の力を活かした3つの再生医療に取り組んでいます。')}
 <div class="service-list">{cards}</div>
 <p style="text-align:center;margin-top:40px"><a class="btn btn-line" href="business.html">事業内容の詳細 {ICON_ARROW}</a></p>
-</div></section>
-
-<section class="section warm" id="news"><div class="container">
-{section_head('NEWS', 'お知らせ', True)}
-{news_list(NEWS)}
-<p style="margin-top:28px;text-align:center"><a class="btn btn-line" href="news-archive.html">過去の記事を見る {ICON_ARROW}</a></p>
 </div></section>
 
 {cta()}
@@ -268,7 +265,7 @@ def build_services():
 <section class="section"><div class="container-narrow"><div class="patient-box reveal">
 <p class="eyebrow">FOR PATIENTS</p><h2 class="section-title" style="font-size:1.4rem">治療を検討されている方へ</h2>
 <p>治療の内容やご予約については、クリニックの公式サイトをご覧ください。</p>
-<a class="btn btn-teal" href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">クリニック公式サイトへ ''' + ICON_ARROW + '''</a></div></div></section>''' + cta('事業に関するお問い合わせ') + '</main>' + footer()
+<a class="btn btn-teal" href="''' + CLINIC_URL + '''" target="_blank" rel="noopener noreferrer">クリニック公式サイトへ ''' + ICON_ARROW + '''</a></div></div></section>''' + cta('事業に関するお問い合わせ') + '</main>' + footer()
     write('business.html', s)
 
 
@@ -276,7 +273,7 @@ def build_services():
 def build_company():
     rows = [('法人名', ORG), ('住所', '〒104-0061 東京都中央区銀座6-6-5<br>HULIC &amp; New GINZA NAMIKI6 11F'),
             ('TEL', f'<a href="tel:0332890202">{TEL}</a>'), ('FAX', '03-3289-0022'), ('事業内容', '再生医療クリニックの運営'),
-            ('クリニックHP', '<a href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">https://cellact.jp/</a>'),
+            ('クリニックHP', f'<a href="{CLINIC_URL}" target="_blank" rel="noopener noreferrer">{CLINIC_URL}</a>'),
             ('代表理事', '藤原彰子')]
     info = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)
     about = [
@@ -460,8 +457,8 @@ $_SESSION['confirmed'] = true;
 
     # --- contact_process.php
     p = PHP_COMMON + '''
-$TO = 'info@cellact.org';
-$FROM = 'noreply@cellact.org';
+$TO = 'info@n2cellact.or.jp';
+$FROM = 'noreply@n2cellact.or.jp';
 $TEL = '03-3289-0202';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['confirmed']) || empty($_SESSION['form_data'])
@@ -483,8 +480,8 @@ $body = "CELLACT へお問い合わせがありました。\\n\\n$line\\n"
       . "■ メールアドレス\\n$email\\n\\n■ お問い合わせ内容\\n{$d['message']}\\n$line\\n\\n送信日時: $when\\n";
 $headers = "From: $FROM\\r\\nReply-To: $email\\r\\nContent-Type: text/plain; charset=UTF-8\\r\\n";
 
-$reply = "$name 様\\n\\nこの度はお問い合わせいただき、誠にありがとうございます。\\n以下の内容で受け付けいたしました。担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\\n\\n$line\\n"
-       . "ご用件: $purposeLabel\\nお名前: $name\\n電話番号: {$d['phone']}\\nメールアドレス: $email\\n\\nお問い合わせ内容:\\n{$d['message']}\\n$line\\n\\n"
+// 自動返信には入力内容（名前・本文など）を載せない：他人のアドレスを入れて迷惑メールを送らせる悪用を防ぐため
+$reply = "この度は一般社団法人 CELLACT にお問い合わせいただき、誠にありがとうございます。\\n\\nお問い合わせを受け付けいたしました（ご用件: $purposeLabel）。\\n担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\\n\\nお心当たりのない場合は、このメールを破棄してください。\\n\\n$line\\n"
        . "※このメールは自動送信です。ご返信いただいてもお答えできません。\\n\\n一般社団法人 CELLACT\\n〒104-0061 東京都中央区銀座6-6-5 HULIC & New GINZA NAMIKI6 11F\\nTEL: $TEL\\nEmail: $TO\\n";
 $replyHeaders = "From: 一般社団法人 CELLACT <$FROM>\\r\\nContent-Type: text/plain; charset=UTF-8\\r\\n";
 
@@ -543,7 +540,7 @@ def build_misc():
 <h2>1. 個人情報の定義</h2><p>個人情報とは、個人情報保護法に定める、生存する個人に関する情報で、氏名、電話番号、メールアドレスなどにより特定の個人を識別できるものをいいます。</p>
 <h2>2. 取得する情報</h2><p>当法人は、本サイトのお問い合わせフォームを通じて、次の情報を取得します。</p>
 <ul><li>お名前</li><li>電話番号</li><li>メールアドレス</li><li>お問い合わせの内容</li></ul>
-<p>あわせて、フォームの不正利用を防ぐために必要な範囲で、送信時刻やアクセスに関する技術情報を一時的に取り扱うことがあります。なお、お問い合わせの際、病状や既往歴などの要配慮個人情報のご記入は、お控えください。診療に関するご相談は、クリニックの窓口（<a href="https://cellact.jp/" target="_blank" rel="noopener">cellact.jp</a>）へお願いいたします。</p>
+<p>あわせて、フォームの不正利用を防ぐために必要な範囲で、送信時刻やアクセスに関する技術情報を一時的に取り扱うことがあります。なお、お問い合わせの際、病状や既往歴などの要配慮個人情報のご記入は、お控えください。診療に関するご相談は、クリニックの窓口（<a href="{CLINIC_URL}" target="_blank" rel="noopener">{CLINIC_LABEL}</a>）へお願いいたします。</p>
 <h2>3. 利用目的</h2><p>取得した個人情報は、次の目的の範囲内で利用します。</p>
 <ul><li>お問い合わせへの回答、およびご連絡のため</li><li>採用に関するご案内、および連絡のため</li><li>当法人の事業に関する連絡や、ご案内のため</li><li>サービス向上のための、問い合わせ内容の分析のため（個人を特定できない形で行います）</li></ul>
 <h2>4. 利用目的の変更</h2><p>利用目的は、変更前の目的と関連性を有すると合理的に認められる範囲でのみ変更します。変更する場合は、本ページへの掲載などにより、お知らせします。</p>
@@ -557,7 +554,7 @@ def build_misc():
 <h2>11. 開示・訂正・利用停止などのご請求</h2><p>ご本人から、保有個人データの開示、訂正、追加、削除、利用停止などのご請求があった場合は、ご本人であることを確認したうえで、法令に従い、遅滞なく対応します。下記の窓口までご連絡ください。</p>
 <h2>12. プライバシーポリシーの変更</h2><p>当法人は、法令の改正や、取り扱いの見直しにあわせて、本ポリシーを変更することがあります。変更後の内容は、本ページに掲載した時点から効力を生じます。</p>
 <h2>13. お問い合わせ窓口</h2>
-<p>{ORG}<br>〒104-0061 東京都中央区銀座6-6-5 HULIC &amp; New GINZA NAMIKI6 11F<br>TEL {TEL} / FAX 03-3289-0022<br>メール info@cellact.org（<a href="contact.php">お問い合わせフォーム</a>）</p>
+<p>{ORG}<br>〒104-0061 東京都中央区銀座6-6-5 HULIC &amp; New GINZA NAMIKI6 11F<br>TEL {TEL} / FAX 03-3289-0022<br>メール info@n2cellact.or.jp（<a href="contact.php">お問い合わせフォーム</a>）</p>
 <p class="sub-note">制定日：2027年1月1日</p>
 </div></section></main>''' + footer()
     write('privacy.html', s)
@@ -568,7 +565,7 @@ def build_misc():
 <p>URLが変更されたか、削除された可能性があります。</p><a class="btn btn-teal" href="index.html">TOPへ戻る</a></div></section></main>''' + footer()
     write('404.html', s)
 
-    urls = ['', 'business.html', 'company.html', 'recruit.html', 'news-archive.html', 'contact.php', 'privacy.html'] + [n['slug'] + '.html' for n in NEWS]
+    urls = ['', 'business.html', 'company.html', 'recruit.html', 'contact.php', 'privacy.html']
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /contact_confirm.php\nDisallow: /contact_process.php\nSitemap: {BASE}sitemap.xml\n')
@@ -593,5 +590,5 @@ Options -Indexes
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    build_index(); build_services(); build_company(); build_recruit(); build_news(); build_contact(); build_misc()
+    build_index(); build_services(); build_company(); build_recruit(); build_contact(); build_misc()  # NEWS は廃止（2026-12-13）。build_news は残してあるが呼ばない
     print('built:', sorted(os.listdir(OUT)))

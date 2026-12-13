@@ -11,8 +11,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 function h(string $v): string { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); }
 $PURPOSES = ['treatment' => '治療に関するお問い合わせ', 'recruit' => '採用に関するお問い合わせ', 'other' => 'その他'];
 
-$TO = 'info@cellact.org';
-$FROM = 'noreply@cellact.org';
+$TO = 'info@n2cellact.or.jp';
+$FROM = 'noreply@n2cellact.or.jp';
 $TEL = '03-3289-0202';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['confirmed']) || empty($_SESSION['form_data'])
@@ -34,8 +34,8 @@ $body = "CELLACT へお問い合わせがありました。\n\n$line\n"
       . "■ メールアドレス\n$email\n\n■ お問い合わせ内容\n{$d['message']}\n$line\n\n送信日時: $when\n";
 $headers = "From: $FROM\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-$reply = "$name 様\n\nこの度はお問い合わせいただき、誠にありがとうございます。\n以下の内容で受け付けいたしました。担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\n\n$line\n"
-       . "ご用件: $purposeLabel\nお名前: $name\n電話番号: {$d['phone']}\nメールアドレス: $email\n\nお問い合わせ内容:\n{$d['message']}\n$line\n\n"
+// 自動返信には入力内容（名前・本文など）を載せない：他人のアドレスを入れて迷惑メールを送らせる悪用を防ぐため
+$reply = "この度は一般社団法人 CELLACT にお問い合わせいただき、誠にありがとうございます。\n\nお問い合わせを受け付けいたしました（ご用件: $purposeLabel）。\n担当者より折り返しご連絡いたしますので、今しばらくお待ちください。\n\nお心当たりのない場合は、このメールを破棄してください。\n\n$line\n"
        . "※このメールは自動送信です。ご返信いただいてもお答えできません。\n\n一般社団法人 CELLACT\n〒104-0061 東京都中央区銀座6-6-5 HULIC & New GINZA NAMIKI6 11F\nTEL: $TEL\nEmail: $TO\n";
 $replyHeaders = "From: 一般社団法人 CELLACT <$FROM>\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
@@ -66,7 +66,7 @@ if (!$sent) {
 <meta property="og:site_name" content="一般社団法人 CELLACT">
 <meta property="og:title" content="送信に失敗しました | 一般社団法人 CELLACT">
 <meta property="og:description" content="送信に失敗しました。">
-<meta property="og:image" content="https://cellact.org/images/hero_top.webp">
+<meta property="og:image" content="https://n2cellact.or.jp/images/hero_top.webp">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f6b86">
@@ -74,7 +74,7 @@ if (!$sent) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&amp;family=Noto+Serif+JP:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=1792831023">
+<link rel="stylesheet" href="styles.css?v=1797129056">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -84,7 +84,7 @@ if (!$sent) {
 <div class="container">
 <a class="brand" href="index.html" aria-label="一般社団法人 CELLACT トップへ"><img src="images/cellact_logo.png?v=151" alt="" width="62" height="66"><span>一般社団法人 CELLACT<small>REGENERATIVE MEDICINE</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="gnav" aria-label="メニュー"><span></span></button>
-<nav class="gnav" id="gnav" aria-label="メインメニュー"><ul><li><a href="index.html">TOP</a></li><li><a href="business.html">BUSINESS</a></li><li><a href="company.html">COMPANY</a></li><li><a href="recruit.html">RECRUIT</a></li><li><a href="news-archive.html">NEWS</a></li><li><a class="nav-cta" href="contact.php" aria-current="page">CONTACT</a></li></ul></nav>
+<nav class="gnav" id="gnav" aria-label="メインメニュー"><ul><li><a href="index.html">TOP</a></li><li><a href="business.html">BUSINESS</a></li><li><a href="company.html">COMPANY</a></li><li><a href="recruit.html">RECRUIT</a></li><li><a class="nav-cta" href="contact.php" aria-current="page">CONTACT</a></li></ul></nav>
 </div>
 </header>
 <main id="main"><section class="section tint"><div class="container-narrow"><div class="form-card" style="text-align:center">
@@ -97,13 +97,13 @@ if (!$sent) {
 <a class="footer-brand" href="index.html"><img src="images/cellact_logo_white.png?v=151" alt="" width="72" height="76"><b>一般社団法人 CELLACT</b></a>
 <address>〒104-0061 東京都中央区銀座6-6-5<br>HULIC &amp; New GINZA NAMIKI6 11F<br>TEL <a href="tel:0332890202">03-3289-0202</a> / FAX 03-3289-0022</address>
 </div>
-<div><h4>MENU</h4><ul><li><a href="index.html">TOP</a></li><li><a href="business.html">BUSINESS</a></li><li><a href="company.html">COMPANY</a></li><li><a href="recruit.html">RECRUIT</a></li><li><a href="news-archive.html">NEWS</a></li><li><a href="contact.php">CONTACT</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="https://cellact.jp/" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+<div><h4>MENU</h4><ul><li><a href="index.html">TOP</a></li><li><a href="business.html">BUSINESS</a></li><li><a href="company.html">COMPANY</a></li><li><a href="recruit.html">RECRUIT</a></li><li><a href="contact.php">CONTACT</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="https://n2clinic-ginza.com/" target="_blank" rel="noopener noreferrer">クリニック公式サイト</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
 </div>
 <div class="copy"><span>&copy; 2026 一般社団法人 CELLACT. All rights reserved.</span></div>
 </div>
 </footer>
-<script src="script.js?v=1792831023" defer></script>
+<script src="script.js?v=1797129056" defer></script>
 </body>
 </html>
 <?php
