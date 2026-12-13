@@ -10,7 +10,7 @@ ORG = '一般社団法人 CELLACT'
 TEL = '03-3289-0202'
 
 NAV = [('index.html', 'TOP'), ('business.html', 'BUSINESS'), ('company.html', 'COMPANY'),
-       ('recruit.html', 'RECRUIT'), ('news-archive.html', 'NEWS')]
+       ('recruit.html', 'RECRUIT')]
 
 NEWS = [  # newest first
     dict(slug='news-20270110-recruit', date='2027.01.10', tag='採用情報', warm=True, img='photo_glass1.webp',
@@ -232,12 +232,6 @@ def build_index():
 {section_head('BUSINESS', '事業内容', True, '細胞の力を活かした3つの再生医療に取り組んでいます。')}
 <div class="service-list">{cards}</div>
 <p style="text-align:center;margin-top:40px"><a class="btn btn-line" href="business.html">事業内容の詳細 {ICON_ARROW}</a></p>
-</div></section>
-
-<section class="section warm" id="news"><div class="container">
-{section_head('NEWS', 'お知らせ', True)}
-{news_list(NEWS)}
-<p style="margin-top:28px;text-align:center"><a class="btn btn-line" href="news-archive.html">過去の記事を見る {ICON_ARROW}</a></p>
 </div></section>
 
 {cta()}
@@ -568,7 +562,7 @@ def build_misc():
 <p>URLが変更されたか、削除された可能性があります。</p><a class="btn btn-teal" href="index.html">TOPへ戻る</a></div></section></main>''' + footer()
     write('404.html', s)
 
-    urls = ['', 'business.html', 'company.html', 'recruit.html', 'news-archive.html', 'contact.php', 'privacy.html'] + [n['slug'] + '.html' for n in NEWS]
+    urls = ['', 'business.html', 'company.html', 'recruit.html', 'contact.php', 'privacy.html']
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /contact_confirm.php\nDisallow: /contact_process.php\nSitemap: {BASE}sitemap.xml\n')
@@ -593,5 +587,5 @@ Options -Indexes
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    build_index(); build_services(); build_company(); build_recruit(); build_news(); build_contact(); build_misc()
+    build_index(); build_services(); build_company(); build_recruit(); build_contact(); build_misc()  # NEWS は廃止（2026-12-13）。build_news は残してあるが呼ばない
     print('built:', sorted(os.listdir(OUT)))
