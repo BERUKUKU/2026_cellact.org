@@ -205,6 +205,8 @@ def build_index():
 <div class="thumb"><img src="images/{s["img"]}" alt="" loading="lazy" width="1500" height="857"{" data-pan"}></div>
 <div class="body"><span class="en">{s["en"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><span class="more" style="color:var(--teal-deep)">詳しく見る</span></div></a></article>'''
     ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"一般社団法人 CELLACT","url":"https://n2cellact.or.jp/","logo":"https://n2cellact.or.jp/images/cellact_logo.png?v=151","telephone":"+81-3-3289-0202","email":"info@n2cellact.or.jp","address":{"@type":"PostalAddress","postalCode":"104-0061","addressRegion":"東京都","addressLocality":"中央区","streetAddress":"銀座6-6-5 HULIC & New GINZA NAMIKI6 11F","addressCountry":"JP"}}</script>'''
+    # 検索結果の「サイト名」を Google に伝える（トップページのみ）
+    ld += '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"一般社団法人 CELLACT","alternateName":["CELLACT","セルアクト"],"url":"https://n2cellact.or.jp/"}</script>'''
     s = head(f'{ORG} | 再生医療クリニック',
              '再生する力で、健康と希望の未来を創る。幹細胞療法・免疫細胞療法・幹細胞培養上清療法など、再生医療を提供する一般社団法人 CELLACT の公式サイトです。',
              'index.html', extra_head=ld)
