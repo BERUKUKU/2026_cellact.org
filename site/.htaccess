@@ -8,6 +8,11 @@ RewriteCond %{HTTP_HOST} ^(www\.)?n2cellact\.or\.jp$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://n2cellact.or.jp/$1 [R=301,L]
+
+# 旧サイトの URL（/company など拡張子なし）を新しいページへ転送する
+RewriteRule ^company(/.*)?$ https://n2cellact.or.jp/company.html [R=301,L,NC]
+RewriteRule ^recruit(/.*)?$ https://n2cellact.or.jp/recruit.html [R=301,L,NC]
+RewriteRule ^contact(/.*)?$ https://n2cellact.or.jp/contact.php [R=301,L,NC]
 </IfModule>
 Options -Indexes
 <IfModule mod_headers.c>
